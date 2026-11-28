@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { listDrives, getDrive, createDrive, updateDrive, deleteDrive } from '../controllers/driveController.js';
+import { protect, allowRoles } from '../middleware/authMiddleware.js';
+const router = Router();
+router.get('/', protect, listDrives);
+router.get('/:id', protect, getDrive);
+router.post('/', protect, allowRoles('officer', 'admin'), createDrive);
+router.put('/:id', protect, allowRoles('officer', 'admin'), updateDrive);
+router.delete('/:id', protect, allowRoles('officer', 'admin'), deleteDrive);
+export default router;

@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { applyToDrive, myApplications, eligibleNotApplied, driveApplicants, updateApplicationStatus } from '../controllers/applicationController.js';
+import { protect, allowRoles } from '../middleware/authMiddleware.js';
+const router = Router();
+router.post('/:driveId', protect, allowRoles('student'), applyToDrive);
+router.get('/mine', protect, allowRoles('student'), myApplications);
+router.get('/eligible-not-applied', protect, allowRoles('student'), eligibleNotApplied);
+router.get('/drive/:driveId', protect, allowRoles('officer', 'admin'), driveApplicants);
+router.patch('/:id/status', protect, allowRoles('officer', 'admin'), updateApplicationStatus);
+export default router;
